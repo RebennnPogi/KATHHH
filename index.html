@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOR KATH</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,500;1,900&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', cursive;
+        }
+        body {
+            color: #fff0f5;       
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #0b0b0f; 
+            padding: 1rem;
+            text-align: center;
+            position: relative;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 16, 240, 0.03) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .valentine-row {
+            font-size: 4.2rem;      
+            font-weight: 500;       
+            line-height: 1.2;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            row-gap: 0.2rem;
+            letter-spacing: 2px;
+            filter: drop-shadow(0 0 6px rgba(255, 16, 240, 0.3));
+            z-index: 2;
+        }
+
+        .kath-row {
+            font-size: 4.2rem;
+            font-weight: 500;
+            margin-top: 0.15rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            letter-spacing: 4px;     
+            filter: drop-shadow(0 0 6px rgba(255, 16, 240, 0.3));
+            z-index: 2;
+        }
+
+        .glow-letter {
+            display: inline-block;
+            animation: letterGlow 3.2s ease-in-out infinite; /* slower, more romantic */
+            /* individual delays via inline style */
+        }
+
+        /* clean spacer between words – invisible, no glow */
+        .word-space {
+            display: inline-block;
+            width: 0.6em;            /* slightly wider for air */
+            color: transparent;
+            background: transparent;
+            animation: none !important;
+            text-shadow: none !important;
+        }
+
+        /* flowing glow keyframe: softer transitions */
+        @keyframes letterGlow {
+            0% {
+                color: #b0a0b0;           /* muted grey‑rose */
+                text-shadow: none;
+            }
+            18% {
+                color: #ffffff;
+                text-shadow: 0 0 10px #FFB6FC, 0 0 25px #FFB6FC, 0 0 55px #FF10F0;
+            }
+            45% {
+                color: #ffffff;
+                text-shadow: 0 0 12px #FFB6FC, 0 0 30px #FFB6FC, 0 0 65px #FF10F0;
+            }
+            68% {
+                color: #b0a0b0;
+                text-shadow: none;
+            }
+            100% {
+                color: #b0a0b0;
+                text-shadow: none;
+            }
+        }
+
+        /* description line – cute & romantic */
+        .description {
+            font-size: 1.8rem;          /* reduced */
+            margin: 1rem 0 1.5rem;
+            color: #FFB6FC;              /* softer pink */
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: lowercase;
+            border-bottom: 1px dashed #ff80f0;
+            padding-bottom: 0.3rem;
+            display: inline-block;
+            backdrop-filter: blur(1px);
+            z-index: 2;
+        }
+
+        /* button area – cleaner and smaller */
+        .button button {
+            background: linear-gradient(145deg, #FFB6FC, #FF10F0);
+            border: none;
+            padding: 10px 32px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border-radius: 60px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 16, 240, 0.3);
+            font-weight: 500;
+            color: #1a0f1a;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(2px);
+            z-index: 2;
+        }
+        .button button a {
+            text-decoration: none;
+            color: #120012;
+            font-weight: 500;
+        }
+        .button button:hover {
+            background: linear-gradient(145deg, #FFD0FC, #FF6FFF);
+            box-shadow: 0 0 25px #FFB6FC, 0 0 45px #FF10F0;
+            transform: scale(1.02);
+            border-color: #fff0fc;
+        }
+
+        /* responsive adjustments */
+        @media screen and (max-width: 574px) {
+            .valentine-row, .kath-row {
+                font-size: 2.8rem;       /* scales down nicely */
+                font-weight: 400;
+                letter-spacing: 1px;
+            }
+            .description {
+                font-size: 1.3rem;
+                letter-spacing: 2px;
+            }
+            .button button {
+                font-size: 1rem;
+                padding: 8px 24px;
+            }
+            .word-space {
+                width: 0.3em;
+            }
+        }
+
+        /* apostrophe style */
+        .glow-letter.apostrophe {
+            transform: translateY(-0.08em);
+            font-weight: 300;
+        }
+        /* make it cleaner: remove if too much, but adds romance */
+    </style>
+    <!-- favicon: tiny heart -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+</head>
+<body>
+
+    <!-- 
+        SINGLE HAPPY VALENTINE'S DAY with dynamic letter-by-letter flow
+        delays untouched – only aesthetic & sizing refined
+    -->
+    <div class="valentine-row">
+        <!-- H A P P Y -->
+        <span class="glow-letter" style="animation-delay: 0.0s;">H</span>
+        <span class="glow-letter" style="animation-delay: 0.12s;">A</span>
+        <span class="glow-letter" style="animation-delay: 0.24s;">P</span>
+        <span class="glow-letter" style="animation-delay: 0.36s;">P</span>
+        <span class="glow-letter" style="animation-delay: 0.48s;">Y</span>
+        
+        <!-- spacer -->
+        <span class="word-space"></span>
+        
+        <!-- V A L E N T I N E ' S -->
+        <span class="glow-letter" style="animation-delay: 0.6s;">V</span>
+        <span class="glow-letter" style="animation-delay: 0.72s;">A</span>
+        <span class="glow-letter" style="animation-delay: 0.84s;">L</span>
+        <span class="glow-letter" style="animation-delay: 0.96s;">E</span>
+        <span class="glow-letter" style="animation-delay: 1.08s;">N</span>
+        <span class="glow-letter" style="animation-delay: 1.20s;">T</span>
+        <span class="glow-letter" style="animation-delay: 1.32s;">I</span>
+        <span class="glow-letter" style="animation-delay: 1.44s;">N</span>
+        <span class="glow-letter" style="animation-delay: 1.56s;">E</span>
+        <span class="glow-letter apostrophe" style="animation-delay: 1.68s;">'</span>
+        <span class="glow-letter" style="animation-delay: 1.80s;">S</span>
+        
+        <!-- spacer -->
+        <span class="word-space"></span>
+        
+        <!-- D A Y -->
+        <span class="glow-letter" style="animation-delay: 1.92s;">D</span>
+        <span class="glow-letter" style="animation-delay: 2.04s;">A</span>
+        <span class="glow-letter" style="animation-delay: 2.16s;">Y</span>
+    </div>
+
+    <!-- KATH row with flowing delays (continuing the wave) -->
+    <div class="kath-row">
+        <span class="glow-letter" style="animation-delay: 2.28s;">K</span>
+        <span class="glow-letter" style="animation-delay: 2.40s;">A</span>
+        <span class="glow-letter" style="animation-delay: 2.52s;">T</span>
+        <span class="glow-letter" style="animation-delay: 2.64s;">H</span>
+    </div>
+
+    <!-- description line – single and romantic (only one) -->
+    <div class="description">
+        gangsta kath
+    </div>
+
+    <!-- button -->
+    <div class="button">
+        <button>
+            <a href="FLORES.html">pindutin mo ako wahhh</a>
+        </button>
+    </div>
+
+    <!-- clean – no duplicate or hidden text -->
+    <!-- absolutely no extra messages, just the romantic atmosphere -->
+</body>
+</html>
